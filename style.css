@@ -115,14 +115,10 @@ h1 .accent { color: var(--meaning); }
   padding: 5px 12px; border-radius: 999px;
 }
 .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.store-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 600;
-  padding: 11px 20px; border-radius: 999px;
-  background: var(--text); color: var(--bg); border: 1px solid var(--text);
-  transition: opacity 0.15s ease;
-}
-.store-btn:hover { text-decoration: none; opacity: 0.86; }
+/* Apple's official badge, unmodified: black on light, white on dark. */
+.store-badge { display: inline-block; line-height: 0; transition: opacity 0.15s ease; }
+.store-badge:hover { opacity: 0.86; }
+.store-badge img { height: 50px; width: auto; }
 
 /* Sections */
 section.block { padding: 40px 0; border-top: 1px solid var(--line); }
