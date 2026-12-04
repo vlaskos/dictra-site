@@ -64,6 +64,9 @@ body {
 }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+/* Slide-in reveals start offset sideways; clip them so a phone never scrolls
+   horizontally while they wait to animate in. */
+main { overflow-x: clip; }
 
 a { color: var(--voice); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -238,11 +241,11 @@ ol.steps li:last-child { padding-bottom: 0; }
   .nav { gap: 12px; }
 }
 
-/* Narrow phones: the header holds two links and two toggles, so the brand keeps
-   only its mark and the page never scrolls sideways. */
-@media (max-width: 400px) {
-  .brand { font-size: 0; gap: 0; }
-  .site-head .wrap { padding-left: 16px; padding-right: 16px; }
+/* Phones: the header keeps the brand and the two toggles; Privacy and Support
+   move to the footer only (every page's footer links them), so nothing is
+   squeezed or cut off. */
+@media (max-width: 560px) {
+  .nav a { display: none; }
 }
 
 /* ---- Landing showcase ---- */
