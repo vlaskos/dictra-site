@@ -18,7 +18,7 @@
     "hero.tag": "<span class=\"tr\">dic</span>tate <span class=\"amp\">&amp;</span> <span class=\"tr\">tra</span>nslate",
     "hero.lede": "Говори — і слова одразу стають текстом у будь-якому застосунку, а за потреби й перекладом. Усе працює просто на iPhone.",
     "hero.store": "<picture><img src=\"assets/badges/app-store-uk-ua-black.svg\" alt=\"Завантажити в App Store\" width=\"150\" height=\"50\"></picture>",
-    "hero.pills": "Безкоштовна диктовка · На пристрої · Переклад · Без акаунта",
+    "hero.pills": "Безкоштовна&nbsp;диктовка&nbsp;· На&nbsp;пристрої&nbsp;· Переклад&nbsp;· Без&nbsp;акаунта",
 
     // index.html — feature 1 (the idea)
     "f1.kicker": "Ідея",

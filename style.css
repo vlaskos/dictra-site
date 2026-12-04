@@ -18,8 +18,10 @@
   color-scheme: light dark;
 }
 
+/* Dark tokens: follow the OS unless the visitor picked light, or picked dark
+   with the header toggle (theme.js sets data-theme on <html>). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0E1517;
     --surface: #16211F;
     --surface-2: #1B2A2E;
@@ -32,6 +34,20 @@
     --voice-line: rgba(52, 200, 184, 0.32);
   }
 }
+:root[data-theme="dark"] {
+  --bg: #0E1517;
+  --surface: #16211F;
+  --surface-2: #1B2A2E;
+  --text: #E8EFEE;
+  --muted: #8DA3A5;
+  --line: #26363A;
+  --voice: #34C8B8;
+  --meaning: #F2B45C;
+  --voice-soft: rgba(52, 200, 184, 0.13);
+  --voice-line: rgba(52, 200, 184, 0.32);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -89,8 +105,26 @@ a:focus-visible { outline: 2px solid var(--voice); outline-offset: 2px; border-r
 .lang-toggle button[aria-pressed="true"] { color: var(--voice); background: var(--surface); }
 .lang-toggle button:focus-visible { outline: 2px solid var(--voice); outline-offset: 2px; }
 
+/* Theme toggle: a moon in light mode, a sun in dark mode */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0; cursor: pointer;
+  color: var(--muted); background: var(--voice-soft);
+  border: 1px solid var(--voice-line); border-radius: 999px;
+  transition: color 0.15s;
+}
+.theme-toggle:hover { color: var(--voice); }
+.theme-toggle:focus-visible { outline: 2px solid var(--voice); outline-offset: 2px; }
+.theme-toggle svg { width: 15px; height: 15px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+
 /* Hero */
-.hero { padding: 76px 0 56px; text-align: center; }
+/* Hero spacing on an 8 pt grid, grouped by meaning: the wordmark and its tagline
+   sit tight (8), the lede is its own block (24), the call to action stands apart (32),
+   and the badge sits close under its meta line (16). */
+.hero { padding: 80px 0 64px; text-align: center; }
 .eyebrow {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
@@ -103,7 +137,7 @@ h1 {
 h1 .accent { color: var(--meaning); }
 .lede {
   font-size: clamp(18px, 2.4vw, 21px); color: var(--muted);
-  max-width: 34ch; margin: 0 auto 26px; text-wrap: balance;
+  max-width: 34ch; margin: 0 auto 32px; text-wrap: balance;
 }
 .langs {
   display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: center;
@@ -200,22 +234,30 @@ ol.steps li:last-child { padding-bottom: 0; }
 .site-foot a:hover { color: var(--text); text-decoration: none; }
 
 @media (max-width: 480px) {
-  .hero { padding: 54px 0 40px; }
-  .nav { gap: 14px; }
+  .hero { padding: 56px 0 40px; }
+  .nav { gap: 12px; }
+}
+
+/* Narrow phones: the header holds two links and two toggles, so the brand keeps
+   only its mark and the page never scrolls sideways. */
+@media (max-width: 400px) {
+  .brand { font-size: 0; gap: 0; }
+  .site-head .wrap { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ---- Landing showcase ---- */
-.cta-row { flex-direction: column; align-items: center; gap: 18px; }
+.cta-row { flex-direction: column; align-items: center; gap: 16px; }
 .meta-pills {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px; color: var(--muted);
+  text-wrap: balance;
 }
 
 /* Brand wordmark — the one bold moment; everything else stays quiet */
 .wordmark {
   font-size: clamp(66px, 15vw, 150px);
   line-height: 0.9; letter-spacing: -0.045em; font-weight: 800;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   /* Teal wordmark with a warm "meaning" glow that slowly wanders across the letters —
      a quiet nod to the app: dictation is the voice, translation is the warmth drifting over it. */
   background-image:
@@ -246,7 +288,7 @@ ol.steps li:last-child { padding-bottom: 0; }
 }
 .wordtag {
   font-size: clamp(18px, 4.4vw, 30px); font-weight: 650; letter-spacing: 0.015em;
-  margin: 0 0 22px; color: var(--text);
+  margin: 0 0 24px; color: var(--text);
 }
 .wordtag .tr { color: var(--meaning); }
 .wordtag .amp { color: var(--muted); font-weight: 550; }
