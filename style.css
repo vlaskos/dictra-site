@@ -115,12 +115,14 @@ h1 .accent { color: var(--meaning); }
   padding: 5px 12px; border-radius: 999px;
 }
 .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.pill {
+.store-btn {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 15px; font-weight: 600;
-  padding: 11px 18px; border-radius: 999px;
-  background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+  padding: 11px 20px; border-radius: 999px;
+  background: var(--text); color: var(--bg); border: 1px solid var(--text);
+  transition: opacity 0.15s ease;
 }
+.store-btn:hover { text-decoration: none; opacity: 0.86; }
 
 /* Sections */
 section.block { padding: 40px 0; border-top: 1px solid var(--line); }
