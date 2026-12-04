@@ -115,7 +115,7 @@ h1 .accent { color: var(--meaning); }
   padding: 5px 12px; border-radius: 999px;
 }
 .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-/* Apple's official badge, unmodified: black on light, white on dark. */
+/* Apple's official badge, unmodified: the black one in both themes. */
 .store-badge { display: inline-block; line-height: 0; transition: opacity 0.15s ease; }
 .store-badge:hover { opacity: 0.86; }
 .store-badge img { height: 50px; width: auto; }
@@ -205,7 +205,7 @@ ol.steps li:last-child { padding-bottom: 0; }
 }
 
 /* ---- Landing showcase ---- */
-.cta-row { align-items: center; }
+.cta-row { flex-direction: column; align-items: center; gap: 18px; }
 .meta-pills {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px; color: var(--muted);
