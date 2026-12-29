@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="title.support">Support — Dictra</title>
-  <meta name="description" content="Help with Dictra: adding the keyboard, Full Access, offline models, dictation history, and how to get in touch.">
+  <meta name="description" content="Help with Dictra for iPhone and Mac: setup, permissions, offline models, translation, history, and how to get in touch.">
   <link rel="icon" type="image/png" sizes="256x256" href="assets/icon/favicon-256.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
   <meta name="theme-color" content="#0E1517">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="theme.js?v=5"></script>
+  <script src="platform.js?v=7"></script>
 </head>
 <body>
   <header class="site-head">
@@ -36,7 +37,12 @@
       <h1 data-i18n="sp.h1">Support</h1>
       <p class="updated" data-i18n="sp.updated">Get Dictra set up, or get in touch.</p>
 
-      <div class="faq">
+      <div class="platform-toggle" role="group" aria-label="Platform">
+        <button type="button" data-setplatform="ios" aria-pressed="true">iOS</button>
+        <button type="button" data-setplatform="macos" aria-pressed="false">macOS</button>
+      </div>
+
+      <div class="faq only-ios">
         <div class="q">
           <h3 data-i18n="sp.q1">How do I add the Dictra keyboard?</h3>
           <p data-i18n="sp.a1">Open Settings → General → Keyboard → Keyboards → Add New Keyboard, and choose Dictra. Then switch to it from the globe icon in any app.</p>
@@ -63,10 +69,62 @@
         </div>
       </div>
 
+      <div class="faq only-macos">
+        <div class="q">
+          <h3 data-i18n="ms.q.open">macOS won't open Dictra</h3>
+          <p data-i18n="ms.a.open">The beta isn't notarized by Apple yet, so macOS blocks the first launch. Close the warning without moving Dictra to the Trash. Go to System Settings → Privacy &amp; Security, scroll down and click Open Anyway next to Dictra.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.perm">Which permissions does it need?</h3>
+          <p data-i18n="ms.a.perm">The microphone, to hear you, and Accessibility, to paste text into other apps. Without Accessibility, Dictra copies the text and you press ⌘V yourself.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.paste">The text isn't pasted after dictation</h3>
+          <p data-i18n="ms.a.paste">Check that Settings → Dictation is set to paste into the active app and that Accessibility is allowed there. After you update Dictra, macOS may ask for this permission again. The text isn't lost: press <kbd>⌥⌘V</kbd> to find it in the history.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.hear">Dictra can't hear me</h3>
+          <p data-i18n="ms.a.hear">Check that the microphone is allowed in Settings → Dictation and that a model is downloaded in Settings → Speech models. Keep holding <kbd>⌥⌘D</kbd> while you speak.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.translate">The text isn't translated</h3>
+          <p data-i18n="ms.a.translate">Use <kbd>⌥⌘T</kbd> instead of <kbd>⌥⌘D</kbd>. In Settings → Translation, choose a language under Translate into, then click Download next to the language you speak.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.langs">Which languages are supported?</h3>
+          <p data-i18n="ms.a.langs">Translation works between Ukrainian, Russian, Polish and English. You can dictate in other languages too, depending on the speech model.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.offline">Does it work offline?</h3>
+          <p data-i18n="ms.a.offline">Yes, once you have downloaded a speech model and the languages for translation.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.dock"><kbd>⌥⌘D</kbd> also hides the Dock</h3>
+          <p data-i18n="ms.a.dock">macOS uses the same shortcut for the Dock. Choose another one in Dictra's Settings → Shortcuts.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.secrets">How do I keep passwords out of the history?</h3>
+          <p data-i18n="ms.a.secrets">Dictra skips what apps mark as confidential. If your password manager doesn't do that, add it in Settings → Privacy → Ignored apps. If you use a browser extension, add the browser, and nothing you copy in it will be saved. You can also pause the history from the menu bar before you copy.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.move">How do I move my history to another Mac?</h3>
+          <p data-i18n="ms.a.move">Go to Settings → General → Backup and click Export. On the other Mac, click Import in the same place. Importing only adds items and doesn't delete anything.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.update">How do I update Dictra?</h3>
+          <p data-i18n="ms.a.update">Download the new version from <a href="https://github.com/vlaskos/dictra/releases">GitHub</a>, quit Dictra and replace it in Applications. Your history, boards and settings stay. macOS may block the new version too, so you may have to click Open Anyway and allow the microphone and Accessibility again. The beta doesn't update automatically.</p>
+        </div>
+        <div class="q">
+          <h3 data-i18n="ms.q.remove">How do I remove Dictra completely?</h3>
+          <p data-i18n="ms.a.remove">Quit Dictra and move it to the Trash. The history and boards stay in <code>~/Library/Application Support/Dictra</code>, so delete that folder too. Downloaded models are in the <code>WhisperKitModels</code> folder next to it, and the settings are in <code>~/Library/Preferences/com.vladkosyi.dictramac.plist</code>.</p>
+        </div>
+      </div>
+
       <div class="contact-card">
         <p class="label" data-i18n="sp.contact.label">Contact</p>
         <p class="email"><a href="mailto:kosyi.vlad@gmail.com">kosyi.vlad@gmail.com</a></p>
         <p class="muted" style="margin:6px 0 0;" data-i18n="sp.contact.muted">Questions, bugs, or feedback — send them here.</p>
+        <p class="muted only-macos" style="margin:6px 0 0;" data-i18n="ms.contact">You can also open an issue on <a href="https://github.com/vlaskos/dictra/issues/new/choose">GitHub</a>. Issues are public, so leave out anything personal.</p>
       </div>
     </div>
   </main>
@@ -77,10 +135,11 @@
       <span class="links">
         <a href="index.html" data-i18n="foot.home">Home</a>
         <a href="privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
-        <a href="https://apps.apple.com/app/id6836313342">App Store</a>
+        <a class="only-ios" href="https://apps.apple.com/app/id6836313342">App Store</a>
+        <a class="only-macos" href="https://github.com/vlaskos/dictra">GitHub</a>
       </span>
     </div>
   </footer>
-  <script src="i18n.js?v=5"></script>
+  <script src="i18n.js?v=7"></script>
 </body>
 </html>

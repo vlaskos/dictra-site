@@ -28,6 +28,10 @@
     }
   }
 
+  function keep(platform) { try { localStorage.setItem("dictra-platform", platform); } catch (e) {} }
+
+  // A link to one version counts as a choice, so Privacy and Support open the same one.
+  if (fromHash()) keep(fromHash());
   set(fromHash() || saved() || "ios");
 
   function start() {
@@ -35,12 +39,12 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
         var next = this.getAttribute("data-setplatform");
-        try { localStorage.setItem("dictra-platform", next); } catch (e) {}
+        keep(next);
         history.replaceState(null, "", "#" + next);
         set(next);
       });
     }
-    window.addEventListener("hashchange", function () { if (fromHash()) set(fromHash()); });
+    window.addEventListener("hashchange", function () { if (fromHash()) { keep(fromHash()); set(fromHash()); } });
     set(root.getAttribute("data-platform"));
   }
 

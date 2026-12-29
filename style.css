@@ -413,6 +413,10 @@ ol.steps li:last-child { padding-bottom: 0; }
 .platform-toggle button:focus-visible { outline: 2px solid var(--voice); outline-offset: 2px; }
 .hero .platform-toggle.reveal { transition-delay: 0.26s; }
 
+.doc .platform-toggle { margin: 0 0 24px; }
+.doc .updated + .platform-toggle { margin-top: -8px; }
+.doc code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+
 /* Same height as the App Store badge, so nothing jumps when the version changes. */
 .mac-download {
   display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px;
@@ -423,7 +427,7 @@ ol.steps li:last-child { padding-bottom: 0; }
 .mac-download svg { width: 20px; height: 20px; }
 .cta-note { font-size: 14px; color: var(--muted); }
 
-.feature-copy kbd, .promo-copy kbd {
+.feature-copy kbd, .promo-copy kbd, .faq kbd {
   font-family: inherit; font-size: 0.92em; font-weight: 600; white-space: nowrap;
   padding: 2px 7px; border-radius: 6px;
   background: var(--surface-2); border: 1px solid var(--line);

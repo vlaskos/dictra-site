@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="title.privacy">Privacy Policy — Dictra</title>
-  <meta name="description" content="Dictra does not collect your personal data. Speech recognition and translation run on your iPhone; your voice, transcripts, and translations never reach us.">
+  <meta name="description" content="Dictra does not collect your personal data. Speech recognition and translation run on your iPhone or Mac; your voice, text, and clipboard history never reach us.">
   <link rel="icon" type="image/png" sizes="256x256" href="assets/icon/favicon-256.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
   <meta name="theme-color" content="#0E1517">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="theme.js?v=5"></script>
+  <script src="platform.js?v=7"></script>
 </head>
 <body>
   <header class="site-head">
@@ -34,27 +35,63 @@
   <main class="page-main">
     <div class="wrap doc">
       <h1 data-i18n="pr.h1">Privacy Policy</h1>
-      <p class="updated" data-i18n="pr.updated">Last updated: 16 November 2026</p>
+      <p class="updated" data-i18n="pr.updated">Last updated: 29 December 2026</p>
 
       <p data-i18n="pr.intro">Dictra does not collect your personal data. Here is exactly what that means.</p>
 
-      <h2 data-i18n="pr.h.nodata">No data collection</h2>
-      <p data-i18n="pr.p.nodata">Dictra has no account, no analytics, and no advertising. We do not collect, store, or transmit your personal information. We never receive your voice, your transcripts, or your translations.</p>
+      <div class="platform-toggle" role="group" aria-label="Platform">
+        <button type="button" data-setplatform="ios" aria-pressed="true">iOS</button>
+        <button type="button" data-setplatform="macos" aria-pressed="false">macOS</button>
+      </div>
 
-      <h2 data-i18n="pr.h.ondevice">On-device processing</h2>
-      <p data-i18n="pr.p.ondevice">When you dictate, audio from the microphone is processed on your iPhone to produce text, then discarded. Speech recognition and translation run locally on the device. Your audio and text are not uploaded to us or to any third party.</p>
+      <div class="only-ios">
+        <h2 data-i18n="pr.h.nodata">No data collection</h2>
+        <p data-i18n="pr.p.nodata">Dictra has no account, no analytics, and no advertising. We do not collect, store, or transmit your personal information. We never receive your voice, your transcripts, or your translations.</p>
 
-      <h2 data-i18n="pr.h.history">Your dictation history</h2>
-      <p data-i18n="pr.p.history">Dictra can keep a history of your past dictations so you can reuse them. It is stored only on your device, in the app's private storage shared with the Dictra keyboard. You can clear it at any time in the app, and deleting the app removes it.</p>
+        <h2 data-i18n="pr.h.ondevice">On-device processing</h2>
+        <p data-i18n="pr.p.ondevice">When you dictate, audio from the microphone is processed on your iPhone to produce text, then discarded. Speech recognition and translation run locally on the device. Your audio and text are not uploaded to us or to any third party.</p>
 
-      <h2 data-i18n="pr.h.mic">Microphone and Full Access</h2>
-      <p data-i18n="pr.p.mic">The keyboard needs "Allow Full Access" so it can reach the microphone to hear your dictation. Full Access is used only for that. The keyboard does not log your keystrokes or send anything over the network.</p>
+        <h2 data-i18n="pr.h.history">Your dictation history</h2>
+        <p data-i18n="pr.p.history">Dictra can keep a history of your past dictations so you can reuse them. It is stored only on your device, in the app's private storage shared with the Dictra keyboard. You can clear it at any time in the app, and deleting the app removes it.</p>
 
-      <h2 data-i18n="pr.h.models">Speech models</h2>
-      <p data-i18n="pr.p.models">The first time you use Dictra, it downloads a speech recognition model from its provider (Hugging Face, for the WhisperKit and Parakeet models) so recognition can run offline afterward. This download retrieves the model only; it does not send your audio, text, or identity.</p>
+        <h2 data-i18n="pr.h.mic">Microphone and Full Access</h2>
+        <p data-i18n="pr.p.mic">The keyboard needs "Allow Full Access" so it can reach the microphone to hear your dictation. Full Access is used only for that. The keyboard does not log your keystrokes or send anything over the network.</p>
 
-      <h2 data-i18n="pr.h.translation">Translation</h2>
-      <p data-i18n="pr.p.translation">Translation uses Apple's on-device translation, which runs on your iPhone. Apple may download language packs to your device; see Apple's privacy policy for how Apple handles that. Dictra does not send your text to its own servers.</p>
+        <h2 data-i18n="pr.h.models">Speech models</h2>
+        <p data-i18n="pr.p.models">The first time you use Dictra, it downloads a speech recognition model from its provider (Hugging Face, for the WhisperKit and Parakeet models) so recognition can run offline afterward. This download retrieves the model only; it does not send your audio, text, or identity.</p>
+
+        <h2 data-i18n="pr.h.translation">Translation</h2>
+        <p data-i18n="pr.p.translation">Translation uses Apple's on-device translation, which runs on your iPhone. Apple may download language packs to your device; see Apple's privacy policy for how Apple handles that. Dictra does not send your text to its own servers.</p>
+      </div>
+
+      <div class="only-macos">
+        <h2 data-i18n="mp.h.nodata">No data collection</h2>
+        <p data-i18n="mp.p.nodata">Dictra has no account, no analytics and no ads, and it has no server of its own. We never receive your voice, your dictations, your translations or anything you copy.</p>
+
+        <h2 data-i18n="mp.h.dictation">Dictation</h2>
+        <p data-i18n="mp.p.dictation">Your Mac turns speech into text itself. Audio stays in memory and is never saved to a file. After a dictation, the microphone stays on for up to 30 seconds so the next one can start right away. Dictra ignores the sound in between. If Apple Intelligence is on, Apple's model on your Mac can also tidy up the text. You can turn that off in Settings → Dictation.</p>
+
+        <h2 data-i18n="mp.h.history">Clipboard history</h2>
+        <p data-i18n="mp.p.history">While it is running, Dictra saves the text, links and images you copy, along with the name of the app they came from. It also saves your dictations, and for translated ones both the original and the translation. Without this, there would be no history to search. All of it stays on your Mac.</p>
+
+        <h2 data-i18n="mp.h.secrets">Passwords and ignored apps</h2>
+        <p data-i18n="mp.p.secrets">By default, Dictra skips anything an app marks as confidential or temporary, and what you copy in the Passwords and Keychain Access apps. You can add other apps in Settings → Privacy. The Passwords menu bar item and some browser extensions don't mark passwords, so a password copied from one of them can end up in the history. You can delete it there. You can also pause the history from the menu bar. Dictations are still saved during a pause.</p>
+
+        <h2 data-i18n="mp.h.storage">Where it is stored and how to delete it</h2>
+        <p data-i18n="mp.p.storage">The history is kept for a month unless you choose another period, from a day to forever. Items on boards stay until you delete them. The history and boards are stored in <code>~/Library/Application Support/Dictra</code>. Dictra doesn't encrypt this folder, so we recommend turning on FileVault. If you use Time Machine, your backups may include it too. To clear the history, go to Settings → General → Erase history. Moving Dictra to the Trash doesn't delete this data. To remove it, quit Dictra and delete the folder. Speech models are next to it in <code>WhisperKitModels</code>, and your settings are in the macOS preferences.</p>
+
+        <h2 data-i18n="mp.h.backup">Backup files</h2>
+        <p data-i18n="mp.p.backup">You can export the history and boards to a file and choose where to keep it. With a password, the file is encrypted. Without one, anyone who gets the file can read it. We can't recover a forgotten password.</p>
+
+        <h2 data-i18n="mp.h.permissions">Permissions</h2>
+        <p data-i18n="mp.p.permissions">Dictra uses the microphone to hear your dictation, and Accessibility to press ⌘V for you in other apps. It doesn't log your keystrokes or read your screen.</p>
+
+        <h2 data-i18n="mp.h.network">When Dictra goes online</h2>
+        <p data-i18n="mp.p.network">Only to download things. Speech models come from Hugging Face, which can see your IP address, like any website. If you use Hugging Face tools on this Mac and are signed in, it can also see your account there. Your audio and text are not sent. Translation runs on your Mac, and macOS downloads the languages from Apple. See Apple's privacy policy for how Apple handles that.</p>
+
+        <h2 data-i18n="mp.h.handoff">Your other Apple devices</h2>
+        <p data-i18n="mp.p.handoff">Dictra uses the standard macOS clipboard. If Handoff is on, macOS can share what is on the clipboard with your other Apple devices. It works the other way too: what you copy on your iPhone or iPad can reach this Mac, and Dictra then saves it in the history. You can turn Handoff off in System Settings.</p>
+      </div>
 
       <h2 data-i18n="pr.h.sharing">No data sharing</h2>
       <p data-i18n="pr.p.sharing">Because Dictra collects no personal data, there is nothing to sell, share, or disclose.</p>
@@ -76,10 +113,11 @@
       <span class="links">
         <a href="index.html" data-i18n="foot.home">Home</a>
         <a href="support.html" data-i18n="foot.support">Support</a>
-        <a href="https://apps.apple.com/app/id6836313342">App Store</a>
+        <a class="only-ios" href="https://apps.apple.com/app/id6836313342">App Store</a>
+        <a class="only-macos" href="https://github.com/vlaskos/dictra">GitHub</a>
       </span>
     </div>
   </footer>
-  <script src="i18n.js?v=5"></script>
+  <script src="i18n.js?v=7"></script>
 </body>
 </html>
