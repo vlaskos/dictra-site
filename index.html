@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="title.index">Dictra — Talk, Type, Translate</title>
-  <meta name="description" content="A private iOS keyboard that turns your voice into text, or its translation, in any app. Dictation and translation run on your iPhone. Ukrainian, Russian, Polish, English. Free.">
+  <meta name="description" content="Private dictation and translation for iPhone and Mac. Speak, and your words land as text in any app. On the Mac, clipboard history too. Ukrainian, Russian, Polish, English. Free.">
   <link rel="icon" type="image/png" sizes="256x256" href="assets/icon/favicon-256.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
@@ -14,8 +14,9 @@
   <meta property="og:title" content="Dictra — Talk, Type, Translate">
   <meta property="og:description" content="Private, on-device dictation and translation in any app. Ukrainian, Russian, Polish, English. Free.">
   <meta property="og:image" content="assets/icon/dictra-icon-1024.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="theme.js?v=5"></script>
+  <script src="platform.js?v=6"></script>
 </head>
 <body>
   <header class="site-head">
@@ -41,15 +42,120 @@
       <div class="wrap">
         <h1 class="wordmark reveal">Dictra</h1>
         <p class="wordtag reveal" data-i18n="hero.tag"><span class="tr">dic</span>tate <span class="amp">&amp;</span> <span class="tr">tra</span>nslate</p>
-        <p class="lede reveal" data-i18n="hero.lede">Speak, and your words land as text in any app — translated as you go. Everything runs on your iPhone.</p>
-        <div class="cta-row reveal">
+        <p class="lede reveal only-ios" data-i18n="hero.lede">Speak, and your words land as text in any app — translated as you go. Everything runs on your iPhone.</p>
+        <p class="lede reveal only-macos" data-i18n="hero.lede.mac">Speak, and the text is pasted into any app, translated if you like. With clipboard history built in.</p>
+        <div class="platform-toggle reveal" role="group" aria-label="Platform">
+          <button type="button" data-setplatform="ios" aria-pressed="true">iOS</button>
+          <button type="button" data-setplatform="macos" aria-pressed="false">macOS</button>
+        </div>
+        <div class="cta-row reveal only-macos">
+          <span class="meta-pills" data-i18n="hero.pills.mac">Dictation&nbsp;· Translation&nbsp;· Clipboard&nbsp;history&nbsp;· No&nbsp;account</span>
+          <a class="mac-download" href="https://github.com/vlaskos/dictra/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="hero.download">Download for Mac</span></a>
+          <span class="cta-note" data-i18n="hero.note.mac">Free beta · macOS 26 or later · <a href="#mac-install">How to install</a></span>
+        </div>
+        <div class="cta-row reveal only-ios">
           <span class="meta-pills" data-i18n="hero.pills">Free&nbsp;dictation&nbsp;· On-device&nbsp;· Translation&nbsp;· No&nbsp;account</span>
           <a class="store-badge" href="https://apps.apple.com/app/id6836313342" data-i18n="hero.store"><picture><img src="assets/badges/app-store-en-us-black.svg" alt="Download on the App Store" width="150" height="50"></picture></a>
         </div>
       </div>
     </section>
 
-    <section class="features">
+    <section class="features only-macos">
+      <div class="wrap">
+
+        <article class="feature reverse">
+          <div class="feature-media mac reveal from-right">
+            <img src="assets/mac/mac-dictation.jpg" alt="Dictra listening while a sentence appears in a draft" loading="lazy" width="1240" height="1080">
+          </div>
+          <div class="feature-copy reveal">
+            <p class="kicker" data-i18n="m1.kicker">Dictation</p>
+            <h2 data-i18n="m1.h2">Dictate in any app</h2>
+            <p data-i18n="m1.p">Hold <kbd>⌥⌘D</kbd> while you speak. When you let go, the text is pasted at your cursor: in an email, a chat, a document or code. Dictra detects the language automatically.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-media mac reveal from-left">
+            <img src="assets/mac/mac-history.jpg" alt="The Dictra shelf with dictations and copied items" loading="lazy" width="1040" height="1280">
+          </div>
+          <div class="feature-copy reveal">
+            <p class="kicker" data-i18n="m2.kicker">Clipboard history</p>
+            <h2 data-i18n="m2.h2">Find anything you copied</h2>
+            <p data-i18n="m2.p">Dictra saves the text, links and images you copy, along with your dictations. Press <kbd>⌥⌘V</kbd> to open the history and start typing to search it. You choose how long to keep it, from a day to forever.</p>
+          </div>
+        </article>
+
+        <article class="feature reverse">
+          <div class="feature-media mac reveal from-right">
+            <img src="assets/mac/mac-translate.jpg" alt="A sentence spoken in Ukrainian appears in a draft in English" loading="lazy" width="1240" height="1200">
+          </div>
+          <div class="feature-copy reveal">
+            <p class="kicker" data-i18n="m3.kicker">Translation</p>
+            <h2 data-i18n="m3.h2">Speak Ukrainian, paste English</h2>
+            <p data-i18n="m3.p">Use <kbd>⌥⌘T</kbd> and Dictra pastes a translation instead. It works between Ukrainian, Russian, Polish and English, right on your Mac. The history keeps both the original and the translation.</p>
+            <ul class="examples">
+              <li data-i18n="f3.e1">Ukrainian <b>→</b> English</li>
+              <li data-i18n="f3.e2">Polish <b>→</b> Ukrainian</li>
+              <li data-i18n="f3.e3">Russian <b>→</b> Polish</li>
+              <li data-i18n="f3.e4">English <b>→</b> Ukrainian</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-media mac reveal from-left">
+            <img src="assets/mac/mac-privacy.jpg" alt="Privacy settings: confidential content is skipped, password apps are ignored" loading="lazy" width="1240" height="1120">
+          </div>
+          <div class="feature-copy reveal">
+            <p class="kicker" data-i18n="m4.kicker">Privacy</p>
+            <h2 data-i18n="m4.h2">It stays on your Mac</h2>
+            <p data-i18n="m4.p">Speech is recognized on your Mac, and audio isn't saved. There is no account and no analytics. Dictra skips passwords that apps mark as confidential, and you can list apps it should ignore.</p>
+          </div>
+        </article>
+
+        <article class="feature wide">
+          <div class="feature-copy reveal">
+            <p class="kicker" data-i18n="m5.kicker">Boards</p>
+            <h2 data-i18n="m5.h2">Keep what you use often</h2>
+            <p data-i18n="m5.p">Pin addresses, replies and snippets to boards. They stay there when you clear the history. The shelf can sit on any side of the screen, in light or dark mode.</p>
+          </div>
+          <div class="feature-media mac reveal">
+            <img src="assets/mac/mac-boards.jpg" alt="The shelf at the bottom of the screen in light mode, with boards" loading="lazy" width="2080" height="840">
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="howto only-macos" id="mac-install">
+      <div class="wrap">
+      <div class="promo">
+        <div class="promo-copy reveal">
+          <p class="kicker" data-i18n="mi.kicker">Install</p>
+          <h2 data-i18n="mi.h2">Set up in a few minutes</h2>
+          <ol class="steps">
+            <li data-i18n="mi.s1">Download the DMG and drag Dictra to Applications.</li>
+            <li data-i18n="mi.s2">Open Dictra. The beta isn't notarized by Apple yet, so macOS blocks the first launch. Go to System Settings → Privacy &amp; Security and click Open Anyway.</li>
+            <li data-i18n="mi.s3">Allow the microphone, turn on Accessibility so Dictra can paste text, and download a speech model.</li>
+            <li data-i18n="mi.s4">Hold <kbd>⌥⌘D</kbd> and speak.</li>
+          </ol>
+          <p class="muted" data-i18n="mi.muted">Speech models take 75 to 632 MB. To translate, also download the languages in Dictra's settings. After that, everything works offline.</p>
+        </div>
+        <div class="promo-video reveal from-right">
+          <div class="mac-demo" role="img" aria-label="Demo: hold the shortcut, speak, and the text is pasted">
+            <div class="demo-pill"><i class="rec"></i><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="demo-window">
+              <div class="demo-dots"><i></i><i></i><i></i></div>
+              <p><span class="demo-text" data-i18n="mi.demo">Let’s meet on Thursday at ten.</span><span class="demo-caret"></span></p>
+            </div>
+            <div class="demo-keys"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="features only-ios">
       <div class="wrap">
 
         <article class="feature reverse">
@@ -114,7 +220,7 @@
       </div>
     </section>
 
-    <section class="howto">
+    <section class="howto only-ios">
       <div class="wrap">
       <div class="promo">
         <div class="promo-copy reveal">
@@ -142,7 +248,8 @@
       <span class="links">
         <a href="privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
         <a href="support.html" data-i18n="foot.support">Support</a>
-        <a href="https://apps.apple.com/app/id6836313342">App Store</a>
+        <a class="only-ios" href="https://apps.apple.com/app/id6836313342">App Store</a>
+        <a class="only-macos" href="https://github.com/vlaskos/dictra">GitHub</a>
       </span>
     </div>
   </footer>
@@ -163,6 +270,6 @@
       els.forEach(function (el) { io.observe(el); });
     })();
   </script>
-  <script src="i18n.js?v=5"></script>
+  <script src="i18n.js?v=6"></script>
 </body>
 </html>
